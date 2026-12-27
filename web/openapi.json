@@ -1,0 +1,4289 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Pramaan AI",
+    "version": "0.6.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Api V1 Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/config": {
+      "get": {
+        "summary": "Config",
+        "operationId": "config_api_v1_config_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicConfig"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/access": {
+      "get": {
+        "summary": "Access",
+        "operationId": "access_api_v1_access_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Access"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/profile": {
+      "get": {
+        "summary": "Profile",
+        "operationId": "profile_api_v1_profile_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "live",
+                "simulated"
+              ],
+              "type": "string",
+              "title": "Mode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileSummaryView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/profile/concepts/{concept_id}": {
+      "get": {
+        "summary": "Concept Profile",
+        "operationId": "concept_profile_api_v1_profile_concepts__concept_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "concept_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Concept Id"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "live",
+                "simulated"
+              ],
+              "type": "string",
+              "title": "Mode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConceptDetailView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions": {
+      "get": {
+        "summary": "History",
+        "operationId": "history_api_v1_sessions_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "live",
+                "simulated"
+              ],
+              "type": "string",
+              "title": "Mode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Draft"
+                  },
+                  "title": "Response History Api V1 Sessions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create",
+        "operationId": "create_api_v1_sessions_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Draft"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}": {
+      "get": {
+        "summary": "Read",
+        "operationId": "read_api_v1_sessions__session_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "live",
+                "simulated"
+              ],
+              "type": "string",
+              "title": "Mode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Draft"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete",
+        "operationId": "delete_api_v1_sessions__session_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "live",
+                "simulated"
+              ],
+              "type": "string",
+              "title": "Mode"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Revision"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/workspace": {
+      "get": {
+        "summary": "Workspace",
+        "operationId": "workspace_api_v1_sessions__session_id__workspace_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "live",
+                "simulated"
+              ],
+              "type": "string",
+              "title": "Mode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkspaceView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/sources": {
+      "post": {
+        "summary": "Create Source",
+        "operationId": "create_source_api_v1_sessions__session_id__sources_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/sources/upload": {
+      "post": {
+        "summary": "Upload Source",
+        "operationId": "upload_source_api_v1_sessions__session_id__sources_upload_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadSourceInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/{source_id}/poll": {
+      "post": {
+        "summary": "Poll Source",
+        "operationId": "poll_source_api_v1_sources__source_id__poll_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Source Id"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "live",
+                "simulated"
+              ],
+              "type": "string",
+              "title": "Mode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/{source_id}": {
+      "get": {
+        "summary": "Read Source",
+        "operationId": "read_source_api_v1_sources__source_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Source Id"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "live",
+                "simulated"
+              ],
+              "type": "string",
+              "title": "Mode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/{source_id}/verify": {
+      "post": {
+        "summary": "Verify Source",
+        "operationId": "verify_source_api_v1_sources__source_id__verify_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Source Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifySourceInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/passages": {
+      "post": {
+        "summary": "Add Passage",
+        "operationId": "add_passage_api_v1_sessions__session_id__passages_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddPassageInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PassageView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/attempts": {
+      "post": {
+        "summary": "Start Attempt",
+        "operationId": "start_attempt_api_v1_sessions__session_id__attempts_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttemptInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/consent": {
+      "post": {
+        "summary": "Set Consent",
+        "operationId": "set_consent_api_v1_sessions__session_id__consent_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsentInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsentView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/turns/{turn_id}/speech": {
+      "post": {
+        "summary": "Turn Speech",
+        "operationId": "turn_speech_api_v1_turns__turn_id__speech_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "turn_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Turn Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpeechInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpeechResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/turns/{turn_id}/transcribe": {
+      "post": {
+        "summary": "Turn Transcribe",
+        "operationId": "turn_transcribe_api_v1_turns__turn_id__transcribe_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "turn_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Turn Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranscribeInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranscribeResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/turns/{turn_id}/confirm": {
+      "post": {
+        "summary": "Confirm Turn",
+        "operationId": "confirm_turn_api_v1_turns__turn_id__confirm_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "turn_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Turn Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmTurnInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/turns/{turn_id}/correct": {
+      "post": {
+        "summary": "Correct Turn",
+        "operationId": "correct_turn_api_v1_turns__turn_id__correct_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "turn_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Turn Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CorrectTurnInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/attempts/{attempt_id}/retry": {
+      "post": {
+        "summary": "Retry Attempt",
+        "operationId": "retry_attempt_api_v1_attempts__attempt_id__retry_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "attempt_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Attempt Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetryAttemptInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/verdicts/{verdict_id}/accept": {
+      "post": {
+        "summary": "Accept Verdict",
+        "operationId": "accept_verdict_api_v1_verdicts__verdict_id__accept_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "verdict_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Verdict Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptVerdictInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/verdicts/{verdict_id}/object": {
+      "post": {
+        "summary": "Object Verdict",
+        "operationId": "object_verdict_api_v1_verdicts__verdict_id__object_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "verdict_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Verdict Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ObjectVerdictInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/probes/{service}": {
+      "post": {
+        "summary": "Probe",
+        "operationId": "probe_api_v1_probes__service__post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "service",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "105b",
+                "bulbul",
+                "saaras",
+                "document",
+                "prism"
+              ],
+              "type": "string",
+              "title": "Service"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProbeResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AcceptVerdictInput": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "verdict_revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Verdict Revision"
+          },
+          "attempt_revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Attempt Revision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "verdict_revision",
+          "attempt_revision"
+        ],
+        "title": "AcceptVerdictInput"
+      },
+      "Access": {
+        "properties": {
+          "live": {
+            "type": "boolean",
+            "title": "Live"
+          },
+          "operator": {
+            "type": "boolean",
+            "title": "Operator"
+          },
+          "live_practice": {
+            "type": "boolean",
+            "title": "Live Practice",
+            "default": false
+          },
+          "prism_ready": {
+            "type": "boolean",
+            "title": "Prism Ready",
+            "default": false
+          },
+          "voice_tts_ready": {
+            "type": "boolean",
+            "title": "Voice Tts Ready",
+            "default": false
+          },
+          "voice_stt_ready": {
+            "type": "boolean",
+            "title": "Voice Stt Ready",
+            "default": false
+          },
+          "document_ready": {
+            "type": "boolean",
+            "title": "Document Ready",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "live",
+          "operator"
+        ],
+        "title": "Access"
+      },
+      "AddPassageInput": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Label",
+            "default": "Alternate passage"
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Location",
+            "default": "Paste \u00b7 Alternate"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Revision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "text",
+          "revision"
+        ],
+        "title": "AddPassageInput"
+      },
+      "AttemptInput": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "passage_version_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Passage Version Id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Revision"
+          },
+          "module": {
+            "type": "string",
+            "enum": [
+              "mindcourt",
+              "interview"
+            ],
+            "title": "Module",
+            "default": "mindcourt"
+          },
+          "attempt_kind": {
+            "type": "string",
+            "enum": [
+              "defense",
+              "interview",
+              "independent_check",
+              "english_retry"
+            ],
+            "title": "Attempt Kind",
+            "default": "defense"
+          },
+          "target_role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Role"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
+          },
+          "skill_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skill Id"
+          },
+          "target_dimension": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "understanding",
+                  "reasoning",
+                  "application"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Dimension"
+          },
+          "retry_parent_attempt_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry Parent Attempt Id"
+          },
+          "hints_used": {
+            "type": "boolean",
+            "title": "Hints Used",
+            "default": false
+          },
+          "prior_answer_shown": {
+            "type": "boolean",
+            "title": "Prior Answer Shown",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "passage_version_id",
+          "revision"
+        ],
+        "title": "AttemptInput"
+      },
+      "AttemptView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Session Id"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "module": {
+            "type": "string",
+            "enum": [
+              "mindcourt",
+              "interview"
+            ],
+            "title": "Module"
+          },
+          "attempt_kind": {
+            "type": "string",
+            "enum": [
+              "defense",
+              "interview",
+              "independent_check",
+              "english_retry"
+            ],
+            "title": "Attempt Kind",
+            "default": "defense"
+          },
+          "attempt_order": {
+            "type": "integer",
+            "title": "Attempt Order",
+            "default": 1
+          },
+          "scenario": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scenario"
+          },
+          "concept_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Concept Id"
+          },
+          "passage_version_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Passage Version Id"
+          },
+          "skill_id": {
+            "type": "string",
+            "title": "Skill Id",
+            "default": "general-concept"
+          },
+          "target_dimension": {
+            "type": "string",
+            "enum": [
+              "understanding",
+              "reasoning",
+              "application"
+            ],
+            "title": "Target Dimension",
+            "default": "application"
+          },
+          "origin_verdict_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin Verdict Id"
+          },
+          "origin_task_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin Task Id"
+          },
+          "retry_parent_attempt_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry Parent Attempt Id"
+          },
+          "hints_used": {
+            "type": "boolean",
+            "title": "Hints Used",
+            "default": false
+          },
+          "prior_answer_shown": {
+            "type": "boolean",
+            "title": "Prior Answer Shown",
+            "default": false
+          },
+          "why_question": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WhyQuestionView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "generating",
+              "question_failed",
+              "awaiting_answer",
+              "assessing",
+              "assessment_failed",
+              "provisional_review",
+              "accepted",
+              "unresolved"
+            ],
+            "title": "State"
+          },
+          "last_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Error"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "turn": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TurnPublicView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "turns": {
+            "items": {
+              "$ref": "#/components/schemas/TurnPublicView"
+            },
+            "type": "array",
+            "title": "Turns",
+            "default": []
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VerdictView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "objections": {
+            "items": {
+              "$ref": "#/components/schemas/ObjectionView"
+            },
+            "type": "array",
+            "title": "Objections",
+            "default": []
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "session_id",
+          "mode",
+          "module",
+          "concept_id",
+          "passage_version_id",
+          "state",
+          "revision",
+          "updated_at"
+        ],
+        "title": "AttemptView"
+      },
+      "ConceptDetailView": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "concept_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Concept Id"
+          },
+          "topic": {
+            "type": "string",
+            "title": "Topic"
+          },
+          "targets": {
+            "items": {
+              "$ref": "#/components/schemas/TargetProgressView"
+            },
+            "type": "array",
+            "title": "Targets",
+            "default": []
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/PracticeTaskView"
+            },
+            "type": "array",
+            "title": "Tasks",
+            "default": []
+          },
+          "recommended_task": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PracticeTaskView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "english_retries": {
+            "items": {
+              "$ref": "#/components/schemas/EnglishRetryView"
+            },
+            "type": "array",
+            "title": "English Retries",
+            "default": []
+          },
+          "open_questions": {
+            "items": {
+              "$ref": "#/components/schemas/OpenQuestionView"
+            },
+            "type": "array",
+            "title": "Open Questions",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "concept_id",
+          "topic"
+        ],
+        "title": "ConceptDetailView"
+      },
+      "ConfirmTurnInput": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Revision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "text",
+          "revision"
+        ],
+        "title": "ConfirmTurnInput"
+      },
+      "ConsentInput": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "granted": {
+            "type": "boolean",
+            "title": "Granted"
+          },
+          "notice_version": {
+            "type": "string",
+            "const": "m4-v1",
+            "title": "Notice Version",
+            "default": "m4-v1"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Revision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "granted",
+          "revision"
+        ],
+        "title": "ConsentInput"
+      },
+      "ConsentView": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Session Id"
+          },
+          "voice_consent_granted": {
+            "type": "boolean",
+            "title": "Voice Consent Granted"
+          },
+          "voice_consent_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice Consent At"
+          },
+          "voice_consent_withdrawn_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice Consent Withdrawn At"
+          },
+          "voice_consent_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice Consent Version"
+          },
+          "session_revision": {
+            "type": "integer",
+            "title": "Session Revision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "voice_consent_granted",
+          "session_revision"
+        ],
+        "title": "ConsentView"
+      },
+      "CorrectTurnInput": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Revision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "text",
+          "revision"
+        ],
+        "title": "CorrectTurnInput"
+      },
+      "DimensionVerdictView": {
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "understanding",
+              "reasoning",
+              "application"
+            ],
+            "title": "Dimension"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "unresolved"
+            ],
+            "title": "Status"
+          },
+          "passage_version_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Passage Version Id"
+          },
+          "passage_ref": {
+            "type": "string",
+            "title": "Passage Ref"
+          },
+          "passage_location": {
+            "type": "string",
+            "title": "Passage Location"
+          },
+          "passage_excerpt": {
+            "type": "string",
+            "title": "Passage Excerpt"
+          },
+          "answer_excerpt": {
+            "type": "string",
+            "title": "Answer Excerpt"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "prism_choice": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "0",
+                  "1",
+                  "2",
+                  "unrated"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prism Choice"
+          },
+          "prism_agrees": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prism Agrees"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dimension",
+          "status",
+          "passage_version_id",
+          "passage_ref",
+          "passage_location",
+          "passage_excerpt",
+          "answer_excerpt",
+          "reason"
+        ],
+        "title": "DimensionVerdictView"
+      },
+      "Draft": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "step": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "verified",
+              "question_failed",
+              "answering",
+              "assessment_failed",
+              "review",
+              "accepted",
+              "unresolved"
+            ],
+            "title": "Step",
+            "default": "draft"
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          },
+          "concept_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Concept Id"
+          },
+          "target_role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Role"
+          },
+          "voice_consent_granted": {
+            "type": "boolean",
+            "title": "Voice Consent Granted",
+            "default": false
+          },
+          "voice_consent_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice Consent At"
+          },
+          "actions": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "resume",
+                "delete"
+              ]
+            },
+            "type": "array",
+            "title": "Actions",
+            "default": [
+              "resume",
+              "delete"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "mode",
+          "id",
+          "revision",
+          "updated_at"
+        ],
+        "title": "Draft"
+      },
+      "DraftInput": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "mode"
+        ],
+        "title": "DraftInput"
+      },
+      "EnglishRetryView": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Session Id"
+          },
+          "attempt_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Attempt Id"
+          },
+          "retry_parent_attempt_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry Parent Attempt Id"
+          },
+          "verdict_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Verdict Id"
+          },
+          "skill_id": {
+            "type": "string",
+            "title": "Skill Id"
+          },
+          "learner_words": {
+            "type": "string",
+            "title": "Learner Words"
+          },
+          "communication_feedback": {
+            "type": "string",
+            "title": "Communication Feedback"
+          },
+          "accepted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepted At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "attempt_id",
+          "verdict_id",
+          "skill_id",
+          "learner_words",
+          "communication_feedback"
+        ],
+        "title": "EnglishRetryView"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ObjectVerdictInput": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "verdict_revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Verdict Revision"
+          },
+          "attempt_revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Attempt Revision"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason"
+          },
+          "alternate_passage_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alternate Passage Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "verdict_revision",
+          "attempt_revision",
+          "reason"
+        ],
+        "title": "ObjectVerdictInput"
+      },
+      "ObjectionView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "verdict_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Verdict Id"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "alternate_passage_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alternate Passage Id"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "reassessed",
+              "unresolved",
+              "failed"
+            ],
+            "title": "Outcome"
+          },
+          "replacement_verdict_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replacement Verdict Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "verdict_id",
+          "reason",
+          "outcome",
+          "created_at"
+        ],
+        "title": "ObjectionView"
+      },
+      "OpenQuestionView": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Session Id"
+          },
+          "session_title": {
+            "type": "string",
+            "title": "Session Title"
+          },
+          "verdict_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Verdict Id"
+          },
+          "open_question": {
+            "type": "string",
+            "title": "Open Question"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "session_title",
+          "verdict_id",
+          "open_question",
+          "reason",
+          "created_at"
+        ],
+        "title": "OpenQuestionView"
+      },
+      "PassageView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "source_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Source Id"
+          },
+          "concept_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Concept Id"
+          },
+          "ref_code": {
+            "type": "string",
+            "title": "Ref Code"
+          },
+          "source_label": {
+            "type": "string",
+            "title": "Source Label"
+          },
+          "location": {
+            "type": "string",
+            "title": "Location"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "source_id",
+          "concept_id",
+          "ref_code",
+          "source_label",
+          "location",
+          "version",
+          "text",
+          "created_at"
+        ],
+        "title": "PassageView"
+      },
+      "PracticeTaskView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Session Id"
+          },
+          "concept_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Concept Id"
+          },
+          "verdict_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Verdict Id"
+          },
+          "source_attempt_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Attempt Id"
+          },
+          "skill_id": {
+            "type": "string",
+            "title": "Skill Id"
+          },
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "understanding",
+              "reasoning",
+              "application"
+            ],
+            "title": "Dimension"
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "gap",
+              "independent_check"
+            ],
+            "title": "Purpose",
+            "default": "gap"
+          },
+          "destination_module": {
+            "type": "string",
+            "enum": [
+              "mindcourt",
+              "interview"
+            ],
+            "title": "Destination Module"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "origin_answer_excerpt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin Answer Excerpt"
+          },
+          "origin_passage_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin Passage Ref"
+          },
+          "origin_passage_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin Passage Text"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "waiting",
+              "completed",
+              "cancelled"
+            ],
+            "title": "State"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "session_id",
+          "concept_id",
+          "verdict_id",
+          "skill_id",
+          "dimension",
+          "destination_module",
+          "reason",
+          "state",
+          "created_at"
+        ],
+        "title": "PracticeTaskView"
+      },
+      "ProbeResult": {
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "105b",
+              "bulbul",
+              "saaras",
+              "document",
+              "prism"
+            ],
+            "title": "Service"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "unknown",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "elapsed_ms": {
+            "type": "integer",
+            "title": "Elapsed Ms"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "audio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio"
+          }
+        },
+        "type": "object",
+        "required": [
+          "service",
+          "status",
+          "elapsed_ms",
+          "detail"
+        ],
+        "title": "ProbeResult"
+      },
+      "ProfileEntryView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "concept_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Concept Id"
+          },
+          "topic": {
+            "type": "string",
+            "title": "Topic"
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Session Id"
+          },
+          "attempt_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Attempt Id"
+          },
+          "verdict_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Verdict Id"
+          },
+          "attempt_order": {
+            "type": "integer",
+            "title": "Attempt Order",
+            "default": 1
+          },
+          "attempt_kind": {
+            "type": "string",
+            "enum": [
+              "defense",
+              "interview",
+              "independent_check",
+              "english_retry"
+            ],
+            "title": "Attempt Kind",
+            "default": "defense"
+          },
+          "module": {
+            "type": "string",
+            "enum": [
+              "mindcourt",
+              "interview"
+            ],
+            "title": "Module",
+            "default": "mindcourt"
+          },
+          "scenario": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scenario"
+          },
+          "skill_id": {
+            "type": "string",
+            "title": "Skill Id"
+          },
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "understanding",
+              "reasoning",
+              "application"
+            ],
+            "title": "Dimension"
+          },
+          "rating": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "title": "Rating"
+          },
+          "status_before": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Needs practice",
+                  "Improving",
+                  "Demonstrated"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Before"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Needs practice",
+                  "Improving",
+                  "Demonstrated"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "evidence_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Reason"
+          },
+          "learner_words": {
+            "type": "string",
+            "title": "Learner Words"
+          },
+          "passage_ref": {
+            "type": "string",
+            "title": "Passage Ref"
+          },
+          "passage_excerpt": {
+            "type": "string",
+            "title": "Passage Excerpt"
+          },
+          "communication_feedback": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Communication Feedback"
+          },
+          "hints_used": {
+            "type": "boolean",
+            "title": "Hints Used",
+            "default": false
+          },
+          "prior_answer_shown": {
+            "type": "boolean",
+            "title": "Prior Answer Shown",
+            "default": false
+          },
+          "accepted_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Accepted At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "concept_id",
+          "topic",
+          "session_id",
+          "attempt_id",
+          "verdict_id",
+          "skill_id",
+          "dimension",
+          "rating",
+          "learner_words",
+          "passage_ref",
+          "passage_excerpt",
+          "accepted_at"
+        ],
+        "title": "ProfileEntryView"
+      },
+      "ProfileSummaryView": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/ProfileEntryView"
+            },
+            "type": "array",
+            "title": "Entries",
+            "default": []
+          },
+          "targets": {
+            "items": {
+              "$ref": "#/components/schemas/TargetProgressView"
+            },
+            "type": "array",
+            "title": "Targets",
+            "default": []
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/PracticeTaskView"
+            },
+            "type": "array",
+            "title": "Tasks",
+            "default": []
+          },
+          "recommended_task": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PracticeTaskView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "english_retries": {
+            "items": {
+              "$ref": "#/components/schemas/EnglishRetryView"
+            },
+            "type": "array",
+            "title": "English Retries",
+            "default": []
+          },
+          "open_questions": {
+            "items": {
+              "$ref": "#/components/schemas/OpenQuestionView"
+            },
+            "type": "array",
+            "title": "Open Questions",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "title": "ProfileSummaryView"
+      },
+      "PublicConfig": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "key": {
+            "type": "string",
+            "title": "Key"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "key"
+        ],
+        "title": "PublicConfig"
+      },
+      "RetryAttemptInput": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Revision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "revision"
+        ],
+        "title": "RetryAttemptInput"
+      },
+      "SourceBlockView": {
+        "properties": {
+          "ref_code": {
+            "type": "string",
+            "title": "Ref Code"
+          },
+          "page_num": {
+            "type": "integer",
+            "title": "Page Num"
+          },
+          "block_id": {
+            "type": "string",
+            "title": "Block Id"
+          },
+          "location": {
+            "type": "string",
+            "title": "Location"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ref_code",
+          "page_num",
+          "block_id",
+          "location",
+          "text"
+        ],
+        "title": "SourceBlockView"
+      },
+      "SourceInput": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "source_type": {
+            "type": "string",
+            "const": "paste",
+            "title": "Source Type",
+            "default": "paste"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Label",
+            "default": "Pasted notes"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Revision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "text",
+          "revision"
+        ],
+        "title": "SourceInput"
+      },
+      "SourceView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Session Id"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "paste",
+              "pdf",
+              "image"
+            ],
+            "title": "Source Type"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "raw_text": {
+            "type": "string",
+            "title": "Raw Text"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "pending",
+              "partial",
+              "failed",
+              "verified"
+            ],
+            "title": "State"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/SourceBlockView"
+            },
+            "type": "array",
+            "title": "Blocks",
+            "default": []
+          },
+          "page_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Count"
+          },
+          "partial": {
+            "type": "boolean",
+            "title": "Partial",
+            "default": false
+          },
+          "last_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Error"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "session_id",
+          "mode",
+          "source_type",
+          "label",
+          "raw_text",
+          "state",
+          "created_at"
+        ],
+        "title": "SourceView"
+      },
+      "SpeechInput": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "language_code": {
+            "type": "string",
+            "enum": [
+              "en-IN",
+              "te-IN"
+            ],
+            "title": "Language Code",
+            "default": "en-IN"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "title": "SpeechInput"
+      },
+      "SpeechResult": {
+        "properties": {
+          "turn_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Turn Id"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "prosecutor",
+              "expert_witness",
+              "judge",
+              "interviewer"
+            ],
+            "title": "Role"
+          },
+          "speaker": {
+            "type": "string",
+            "title": "Speaker"
+          },
+          "language_code": {
+            "type": "string",
+            "enum": [
+              "en-IN",
+              "te-IN"
+            ],
+            "title": "Language Code"
+          },
+          "audio_base64": {
+            "type": "string",
+            "title": "Audio Base64"
+          },
+          "mime_type": {
+            "type": "string",
+            "const": "audio/wav",
+            "title": "Mime Type",
+            "default": "audio/wav"
+          },
+          "simulated": {
+            "type": "boolean",
+            "title": "Simulated",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "turn_id",
+          "role",
+          "speaker",
+          "language_code",
+          "audio_base64"
+        ],
+        "title": "SpeechResult"
+      },
+      "TargetProgressView": {
+        "properties": {
+          "concept_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Concept Id"
+          },
+          "topic": {
+            "type": "string",
+            "title": "Topic"
+          },
+          "skill_id": {
+            "type": "string",
+            "title": "Skill Id"
+          },
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "understanding",
+              "reasoning",
+              "application"
+            ],
+            "title": "Dimension"
+          },
+          "latest_rating": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "title": "Latest Rating"
+          },
+          "current_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Needs practice",
+                  "Improving",
+                  "Demonstrated"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Status"
+          },
+          "independent_check_pending": {
+            "type": "boolean",
+            "title": "Independent Check Pending",
+            "default": false
+          },
+          "supporting_verdict_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Supporting Verdict Ids",
+            "default": []
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/ProfileEntryView"
+            },
+            "type": "array",
+            "title": "History",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "concept_id",
+          "topic",
+          "skill_id",
+          "dimension",
+          "latest_rating"
+        ],
+        "title": "TargetProgressView"
+      },
+      "TranscribeInput": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "audio_base64": {
+            "type": "string",
+            "maxLength": 7000000,
+            "minLength": 1,
+            "title": "Audio Base64"
+          },
+          "mime_type": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Mime Type"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "maximum": 30000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Duration Ms"
+          },
+          "language_code": {
+            "type": "string",
+            "enum": [
+              "en-IN",
+              "te-IN"
+            ],
+            "title": "Language Code",
+            "default": "en-IN"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "audio_base64",
+          "mime_type",
+          "duration_ms"
+        ],
+        "title": "TranscribeInput"
+      },
+      "TranscribeResult": {
+        "properties": {
+          "turn_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Turn Id"
+          },
+          "transcript": {
+            "type": "string",
+            "title": "Transcript"
+          },
+          "language_code": {
+            "type": "string",
+            "enum": [
+              "en-IN",
+              "te-IN"
+            ],
+            "title": "Language Code"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "title": "Duration Ms"
+          },
+          "simulated": {
+            "type": "boolean",
+            "title": "Simulated",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "turn_id",
+          "transcript",
+          "language_code",
+          "duration_ms"
+        ],
+        "title": "TranscribeResult"
+      },
+      "TurnPublicView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "turn_order": {
+            "type": "integer",
+            "title": "Turn Order"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "prosecutor",
+              "expert_witness",
+              "judge",
+              "interviewer"
+            ],
+            "title": "Role"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "confirmed_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmed Text"
+          },
+          "answer_revision": {
+            "type": "integer",
+            "title": "Answer Revision"
+          },
+          "confirmed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmed At"
+          },
+          "generation": {
+            "type": "integer",
+            "title": "Generation",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "turn_order",
+          "role",
+          "question",
+          "answer_revision"
+        ],
+        "title": "TurnPublicView"
+      },
+      "UploadSourceInput": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "pdf",
+              "image"
+            ],
+            "title": "Source Type"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Label"
+          },
+          "filename": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Filename"
+          },
+          "mime_type": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Mime Type"
+          },
+          "file_base64": {
+            "type": "string",
+            "maxLength": 11500000,
+            "minLength": 1,
+            "title": "File Base64"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Revision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "source_type",
+          "label",
+          "filename",
+          "mime_type",
+          "file_base64",
+          "revision"
+        ],
+        "title": "UploadSourceInput"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VerdictView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "turn_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Turn Id"
+          },
+          "answer_revision": {
+            "type": "integer",
+            "title": "Answer Revision"
+          },
+          "verdict_revision": {
+            "type": "integer",
+            "title": "Verdict Revision"
+          },
+          "rubric_version": {
+            "type": "string",
+            "title": "Rubric Version"
+          },
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "understanding",
+              "reasoning",
+              "application"
+            ],
+            "title": "Dimension"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "unresolved"
+            ],
+            "title": "Status"
+          },
+          "review_state": {
+            "type": "string",
+            "enum": [
+              "provisional",
+              "accepted",
+              "superseded",
+              "challenged",
+              "unresolved"
+            ],
+            "title": "Review State",
+            "default": "provisional"
+          },
+          "learner_words": {
+            "type": "string",
+            "title": "Learner Words"
+          },
+          "answer_excerpt": {
+            "type": "string",
+            "title": "Answer Excerpt"
+          },
+          "passage_version_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Passage Version Id"
+          },
+          "passage_ref": {
+            "type": "string",
+            "title": "Passage Ref"
+          },
+          "passage_location": {
+            "type": "string",
+            "title": "Passage Location"
+          },
+          "passage_excerpt": {
+            "type": "string",
+            "title": "Passage Excerpt"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "input_revisions": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Input Revisions",
+            "default": {}
+          },
+          "dimensions": {
+            "items": {
+              "$ref": "#/components/schemas/DimensionVerdictView"
+            },
+            "type": "array",
+            "title": "Dimensions",
+            "default": []
+          },
+          "supported_points": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supported Points",
+            "default": []
+          },
+          "missed_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Missed Step"
+          },
+          "communication_feedback": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Communication Feedback"
+          },
+          "prism_status": {
+            "type": "string",
+            "enum": [
+              "disabled",
+              "ok",
+              "disagreed",
+              "uncertain",
+              "failed"
+            ],
+            "title": "Prism Status",
+            "default": "disabled"
+          },
+          "needs_review": {
+            "type": "boolean",
+            "title": "Needs Review",
+            "default": false
+          },
+          "open_question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Open Question"
+          },
+          "accepted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepted At"
+          },
+          "skill_id": {
+            "type": "string",
+            "title": "Skill Id",
+            "default": "general-concept"
+          },
+          "attempt_kind": {
+            "type": "string",
+            "enum": [
+              "defense",
+              "interview",
+              "independent_check",
+              "english_retry"
+            ],
+            "title": "Attempt Kind",
+            "default": "defense"
+          },
+          "is_english_retry": {
+            "type": "boolean",
+            "title": "Is English Retry",
+            "default": false
+          },
+          "status_after": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Needs practice",
+                  "Improving",
+                  "Demonstrated"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status After"
+          },
+          "evidence_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Note"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "turn_id",
+          "answer_revision",
+          "verdict_revision",
+          "rubric_version",
+          "dimension",
+          "status",
+          "learner_words",
+          "answer_excerpt",
+          "passage_version_id",
+          "passage_ref",
+          "passage_location",
+          "passage_excerpt",
+          "reason",
+          "created_at"
+        ],
+        "title": "VerdictView"
+      },
+      "VerifyResult": {
+        "properties": {
+          "concept_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Concept Id"
+          },
+          "topic": {
+            "type": "string",
+            "title": "Topic"
+          },
+          "passage": {
+            "$ref": "#/components/schemas/PassageView"
+          },
+          "session_revision": {
+            "type": "integer",
+            "title": "Session Revision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "concept_id",
+          "topic",
+          "passage",
+          "session_revision"
+        ],
+        "title": "VerifyResult"
+      },
+      "VerifySourceInput": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "simulated"
+            ],
+            "title": "Mode"
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Topic"
+          },
+          "selected_text": {
+            "type": "string",
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Selected Text"
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Location",
+            "default": "Paste \u00b7 Block 1"
+          },
+          "block_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Block Ref"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Revision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "topic",
+          "selected_text",
+          "revision"
+        ],
+        "title": "VerifySourceInput"
+      },
+      "WhyQuestionView": {
+        "properties": {
+          "source_answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Answer"
+          },
+          "source_passage_ref": {
+            "type": "string",
+            "title": "Source Passage Ref"
+          },
+          "source_passage_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Passage Text"
+          },
+          "missed_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Missed Step"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source_passage_ref",
+          "reason"
+        ],
+        "title": "WhyQuestionView"
+      },
+      "WorkspaceView": {
+        "properties": {
+          "session": {
+            "$ref": "#/components/schemas/Draft"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "passages": {
+            "items": {
+              "$ref": "#/components/schemas/PassageView"
+            },
+            "type": "array",
+            "title": "Passages",
+            "default": []
+          },
+          "attempt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AttemptView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attempts": {
+            "items": {
+              "$ref": "#/components/schemas/AttemptView"
+            },
+            "type": "array",
+            "title": "Attempts",
+            "default": []
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/PracticeTaskView"
+            },
+            "type": "array",
+            "title": "Tasks",
+            "default": []
+          },
+          "profile_entries": {
+            "items": {
+              "$ref": "#/components/schemas/ProfileEntryView"
+            },
+            "type": "array",
+            "title": "Profile Entries",
+            "default": []
+          },
+          "allowed_actions": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "add_source",
+                "verify_source",
+                "add_passage",
+                "start_turn",
+                "confirm_answer",
+                "correct_answer",
+                "accept_verdict",
+                "object_verdict",
+                "retry_question",
+                "retry_assessment",
+                "start_english_retry",
+                "delete"
+              ]
+            },
+            "type": "array",
+            "title": "Allowed Actions",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "session"
+        ],
+        "title": "WorkspaceView"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
