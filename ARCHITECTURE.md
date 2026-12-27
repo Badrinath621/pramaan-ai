@@ -152,13 +152,13 @@ sequenceDiagram
     end
     Learner->>Web: Edit if needed & Confirm answer (Turn 1 -> Turn 2)
     Web->>API: POST /turns/{id}/confirm
-    API->>AI: Turn 2 follow-up (temp 0.7) -> Judge (105B) + Prism cross-check
+    API->>AI: Turn 2 follow-up (temp 0.7), then Judge (105B) + Prism cross-check
     API->>API: Validate exact quotes, rubric invariants, injection guards
     API->>DB: Save provisional verdict (profile unchanged)
 
     alt Correct or Object
         Web->>API: POST /turns/{id}/correct or /verdicts/{id}/object
-        API->>DB: Supersede old verdict & rebuild profile; unresolved stays unrated
+        API->>DB: Supersede old verdict and rebuild profile, unresolved stays unrated
     else Explicit Acceptance
         Learner->>Web: Accept verdict
         Web->>API: POST /verdicts/{id}/accept
